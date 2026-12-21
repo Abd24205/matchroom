@@ -1,0 +1,12 @@
+.tl { list-style: none; margin: 1rem 0 0; padding: 0; }
+.tl li { display: grid; grid-template-columns: 1fr 3.5rem 1fr; gap: .5rem; padding: .45rem 0; align-items: center; }
+.tl .min { text-align: center; color: var(--chalk-dim); font-variant-numeric: tabular-nums; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.tl .h { text-align: right; } .tl .a { text-align: left; }
+.tl .goal { font-weight: 700; color: var(--flare); }
+.stat { margin: .9rem 0; }
+.stat .nums { display: grid; grid-template-columns: 3rem 1fr 3rem; align-items: baseline; font-variant-numeric: tabular-nums; }
+.stat .nums span:first-child { text-align: left; } .stat .nums span:last-child { text-align: right; }
+.stat .name { text-align: center; color: var(--chalk-dim); font-size: .85rem; }
+.bar { display: flex; gap: 3px; height: 6px; margin-top: .3rem; }
+.bar i { display: block; height: 100%; border-radius: 3px; }
+.bar .hb { background: var(--flare); } .bar .ab { background: var(--chalk-dim); }
