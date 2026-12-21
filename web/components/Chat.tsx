@@ -50,6 +50,16 @@ export default function Chat({ matchId, roomId: fixedRoomId }: { matchId: number
     return () => { cancelled = true; if (channel) sb.removeChannel(channel); };
   }, [matchId, fixedRoomId]);
 
+  useEffect(() => {
+    const h = (e: Event) => {
+      const d = (e as CustomEvent<{ stat?: string; minute?: number }>).detail ?? {};
+      if (d.stat) setStat(d.stat);
+      if (d.minute != null) setMinute(String(d.minute));
+    };
+    window.addEventListener("matchroom:pin", h);
+    return () => window.removeEventListener("matchroom:pin", h);
+  }, []);
+
   useEffect(() => { if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight; }, [msgs]);
 
   async function auth(mode: "in" | "up") {
