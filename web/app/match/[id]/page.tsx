@@ -3,6 +3,7 @@ import { supabase, MATCH_SELECT, Match } from "@/lib/supabase";
 import { Stats, Timeline, MatchEvent, MatchStat } from "@/components/MatchPanels";
 import Rooms from "@/components/Rooms";
 import MatchTabs, { Tab } from "@/components/MatchTabs";
+import AutoRefresh from "@/components/AutoRefresh";
 import FanVote from "@/components/FanVote";
 import { FormBlock, H2HBlock, LeagueTable } from "@/components/Preview";
 import { CompMatch, TeamInfo, computeTable, headToHead, teamForm } from "@/lib/football";
@@ -62,6 +63,7 @@ export default async function MatchPage({ params }: { params: { id: string } }) 
         <span className="team">{m.away?.name}</span>
       </div>
       <MatchTabs tabs={tabs} />
+      {(m.status === "IN_PLAY" || m.status === "PAUSED") && <AutoRefresh seconds={30} />}
     </section>
   );
 }
